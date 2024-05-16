@@ -1,10 +1,10 @@
 nudge-auto-updater supports the following command-line arguments:
 
-|	Argument	| Default | Description	|
+|	Argument	| Default Value | Description	|
 |-----------------------|--------|----------------------|
 | `--sofa-url`, `-s` | https://sofa.macadmins.io/v1/macos_data_feed.json | Specifies the URL of a custom [SOFA](https://github.com/macadmins/sofa) feed to use for getting macOS update information. |
 | `--nudge-file`, `-n` | `nudge-config.json` | Specifies the Nudge configuration JSON file to update. |
 | `--api-key` | n/a | A VulnCheck API key for getting CVE data. It is **required** to set either this argument, or the `VULNCHECK_API_KEY` [environment variable](Environment Variables). |
-| `--config-file`, `-c` | n/a | The path to a yaml-formatted file containing the configuration for nudge-auto-updater. If no config file is specified, nudge-auto-updater will attempt to load `configuration.yml` from the working directory. If *that* file doesn't exist, nudge-auto-updater will run with a default configuration. |
+| `--config-file`, `-c` | `configuration.yml` | The path to a yaml-formatted file containing the configuration for nudge-auto-updater. If no config file is specified, nudge-auto-updater will attempt to load `configuration.yml` from the working directory. If *that* file doesn't exist, nudge-auto-updater will run with a default configuration. |
 | `--webhook-url`, `-w` | n/a | Optional flag. Specifies a Slack webhook URL, to which alerts will be sent to if specified. Can also be set via the `SLACK_WEBHOOK` [environment variable](Environment Variables). |
 | `--auto` | False | Runs nudge-auto-updater non-interactively. Useful for CI/CD environments. If unset, confirmation is required to write changes to the Nudge JSON file. |
