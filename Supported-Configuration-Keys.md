@@ -8,5 +8,10 @@ You can configure the behaviour of nudge-auto-updater with a YAML-formatted conf
 | `default_deadline_days` | int | Specifies the number of days after the macOS update release that will be set as Nudge's `requiredInstallationDate`, assuming that the release doesn't meet any of the rules defined in `cve_urgency_levels` (if any). |
 
 ## `targets`
+Targets in your configuration files must match existing targets in your nudge configuration which you wish for nudge-auto-updater to update. Each target in the list is a dictionary.
+|	Name	| Type | Description	|
+|-----------|------|----------------|
+| `target` | string | Value must match a targets in your nudge configuration. Value can be "default" or some version that is targeted by 
+      update_to : "latest"
 
 ## `cve_urgency_levels`
