@@ -9,9 +9,10 @@ You can configure the behaviour of nudge-auto-updater with a YAML-formatted conf
 
 ## `targets`
 Targets in your configuration files must match existing targets in your nudge configuration which you wish for nudge-auto-updater to update. Each target in the list is a dictionary.
-|	Name	| Type | Required | Description	|
-|-----------|------|----------------|
-| `target` | string | yes | Value must match a targets in your nudge configuration. Value can be "default" or some version that is targeted by |
-|`update_to` | string | yes | Value can be "latest" or some macOS version. If value is "latest" this target will be updated to the latest version of macOS. If value is a macOS version, target will be updated to the latest version of macOS
+|	Key	| Type | Description	|
+|-----------------------|--------|----------------------|
+| `target` | string | Specifies the `targetedOSVersionsRule` in Nudge. |
+| `update_to` | string | Specifies the macOS version this target should update to. This value can be "latest" if the `requiredMinimumOSVersion` should be the latest version of macOS. Otherwise this value can be a major version (e.g. 13), a minor version (e.g. 13.1) or a specific patch version (e.g. 13.1.1). In this case the `requiredMinimumOSVersion` will be set to the newest macOS version with a major version, minor version or patch version less than or equal to the specified value. |
+
 
 ## `cve_urgency_levels`
