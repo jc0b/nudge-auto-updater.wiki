@@ -33,7 +33,7 @@ For example, [CVE-2023-42916](https://nvd.nist.gov/vuln/detail/CVE-2023-42916) h
 
 > [!WARNING]
 > Due to [delays enriching CVEs](https://nvd.nist.gov/general/news/nvd-program-transition-announcement) at NIST, recent CVEs may not have scores provided.
-> For this reason, you can also set conditions based on the total count or proportion of actively exploited CVEs in a release, as reported by Apple.
+> For this reason, you can also set conditions based on the total count or proportion of actively exploited CVEs patched in a release, as reported by Apple.
 > If a score-based condition is evaluated against a CVE without scoring data, the condition will be considered to be "unmet".
 
 

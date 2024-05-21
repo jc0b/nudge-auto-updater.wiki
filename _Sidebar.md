@@ -6,3 +6,7 @@
 - [Environment Variables](Environment-Variables)
 - Configuration Files
   - [Supported Configuration Keys](Supported-Configuration-Keys)
+    - [Top-level keys](Supported-Configuration-Keys#top-level-keys)
+    - [`targets`](Supported-Configuration-Keys#targets)
+    - [`cve_urgency_levels`](Supported-Configuration-Keys#cve_urgency_levels)
+    - [`cve_urgency_conditions`](Supported-Configuration-Keys#cve_urgency_conditions)
