@@ -28,14 +28,22 @@ If your organisation has macOS update enforcement SLAs based on e.g. the number 
 
 
 ## `cve_urgency_conditions`
+These conditions make reference to the scores provided by the NVD for a given vulnerability.
+For example, [CVE-2023-42916](https://nvd.nist.gov/vuln/detail/CVE-2023-42916) has a base score of 6.5, an exploitability score of 2.8, and an impact score of 3.6.
+
+> [!WARNING]
+> Due to [delays enriching CVEs](https://nvd.nist.gov/general/news/nvd-program-transition-announcement) at NIST, recent CVEs may not have scores provided.
+> For this reason, you can also set thresholds based on the total count or proportion of actively exploited CVEs in a release, as reported by Apple.
+> If a score-based condition is evaluated against a CVE without scoring data, the condition will be considered to be "unmet".
+
 |	Key	| Type | Required | Description	|
 |-------|------|----------|-------------|
-| `max_baseScore` | int |||
-| `average_baseScore` | int |||
-| `max_exploitabilityScore` | int |||
-| `average_exploitabilityScore` | int |||
-| `max_impactScore` | int |||
-| `average_impactScore` | int |||
+| `max_baseScore` | int/float || Defines the base score at which this condition will be considered true. Evaluates to "true" if the base score of *any* CVE in a release is greater than or equal to this value. |
+| `average_baseScore` | int/float || Defines the average base score at which this condition will be considered true. Evaluates to "true" if the average base score of *all* CVEs in a release is greater than or equal to this value. |
+| `max_exploitabilityScore` | int/float || Defines the exploitability score at which this condition will be considered true. Evaluates to "true" if the exploitability score of *any* CVE in a release is greater than or equal to this value. |
+| `average_exploitabilityScore` | int/float || Defines the average exploitability score at which this condition will be considered true. Evaluates to "true" if the average exploitability score of *all* CVEs in a release is greater than or equal to this value. |
+| `max_impactScore` | int/float || Defines the impact score at which this condition will be considered true. Evaluates to "true" if the impact score of *any* CVE in a release is greater than or equal to this value. |
+| `average_impactScore` | int/float || Defines the average impact score at which this condition will be considered true. Evaluates to "true" if the average impact score of *all* CVEs in a release is greater than or equal to this value. |
 | `number_CVEs` | int |||
 | `number_actively_exploited_CVEs` | int |||
 | `fraction_actively_exploited_CVEs` | float |||
