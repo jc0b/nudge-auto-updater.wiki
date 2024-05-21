@@ -52,7 +52,7 @@ You must set *at least* one of the conditions defined below per-`cve_urgency_lev
 | `formulas` | list || A list of formulas to use as rules. These rules are described in [`formulas`](#formulas) |
 
 ## `formulas`
-`formulas` are an advanced method of calculating conditions, to be used when you have a specific mathematical formula for determining the urgency of a macOS release. Note that formulas using only the variable `is_actively_exploited` will only be evaluated if the CVE scores have been provided. For this reason we recommend using the `number_actively_exploited_CVEs` or `fraction_actively_exploited_CVEs` conditions when interested only in whether CVEs are actively exploited.
+`formulas` are an advanced method of calculating conditions, to be used when you have a specific mathematical formula for determining the urgency of a macOS release. Note that formulas using only the variable `is_actively_exploited` will only be evaluated for a given CVE if the CVE scores have been provided by NIST. For this reason we recommend using the `number_actively_exploited_CVEs` or `fraction_actively_exploited_CVEs` conditions when interested only in whether CVEs are actively exploited.
 
 
 |	Key	| Type | Required | Description	|
