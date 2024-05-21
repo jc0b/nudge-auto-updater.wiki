@@ -24,7 +24,7 @@ If your organisation has macOS update enforcement SLAs based on e.g. the number 
 | `cve_urgency_conditions` | dict | yes | A set of conditions to check the CVEs that a macOS update fixes against. Structure is documented in [cve_urgency_conditions](#cve_urgency_conditions) | 
 | `deadline_days` | int | yes | Specifies the number of days after the macOS update release that will be set as Nudge's `requiredInstallationDate`, if this rule is met. |
 | `name` | string | no | A human-readable name for the `cve_urgency_level`. This will be used in the results output of both the Slack webhook and the Markdown file. If no name is set for a `cve_urgency_level`, it will be printed in results output as "level x", where x is the level's position in the `cve_urgency_levels` list ([zero-indexed](https://en.wikipedia.org/wiki/Zero-based_numbering)). |
-| `conjunction` | bool | no | Defaults to `False`. Determines whether rules are evaluated as a conjunction (logically `AND`ed together, all rules must be true), or as a disjunction (logically `OR`ed together, at least one rule must be true). |
+| `conjunction` | bool | no | Defaults to `False`. Determines whether conditions are evaluated as a conjunction (logically `AND`ed together, all conditions must be true), or as a disjunction (logically `OR`ed together, at least one condition must be true). |
 
 
 ## `cve_urgency_conditions`
@@ -33,18 +33,21 @@ For example, [CVE-2023-42916](https://nvd.nist.gov/vuln/detail/CVE-2023-42916) h
 
 > [!WARNING]
 > Due to [delays enriching CVEs](https://nvd.nist.gov/general/news/nvd-program-transition-announcement) at NIST, recent CVEs may not have scores provided.
-> For this reason, you can also set thresholds based on the total count or proportion of actively exploited CVEs in a release, as reported by Apple.
+> For this reason, you can also set conditions based on the total count or proportion of actively exploited CVEs in a release, as reported by Apple.
 > If a score-based condition is evaluated against a CVE without scoring data, the condition will be considered to be "unmet".
+
+
+You must set *at least* one of the conditions defined below per-`cve_urgency_level`.
 
 |	Key	| Type | Required | Description	|
 |-------|------|----------|-------------|
-| `max_baseScore` | int/float || Defines the base score at which this condition will be considered true. Evaluates to "true" if the base score of *any* CVE in a release is greater than or equal to this value. |
-| `average_baseScore` | int/float || Defines the average base score at which this condition will be considered true. Evaluates to "true" if the average base score of *all* CVEs in a release is greater than or equal to this value. |
-| `max_exploitabilityScore` | int/float || Defines the exploitability score at which this condition will be considered true. Evaluates to "true" if the exploitability score of *any* CVE in a release is greater than or equal to this value. |
-| `average_exploitabilityScore` | int/float || Defines the average exploitability score at which this condition will be considered true. Evaluates to "true" if the average exploitability score of *all* CVEs in a release is greater than or equal to this value. |
-| `max_impactScore` | int/float || Defines the impact score at which this condition will be considered true. Evaluates to "true" if the impact score of *any* CVE in a release is greater than or equal to this value. |
-| `average_impactScore` | int/float || Defines the average impact score at which this condition will be considered true. Evaluates to "true" if the average impact score of *all* CVEs in a release is greater than or equal to this value. |
-| `number_CVEs` | int |||
-| `number_actively_exploited_CVEs` | int |||
-| `fraction_actively_exploited_CVEs` | float |||
+| `max_baseScore` | int/float || Defines the base score at which this condition will be considered true. Evaluates to "true" if the base score of *any* CVE patched in a release is greater than or equal to this value. |
+| `average_baseScore` | int/float || Defines the average base score at which this condition will be considered true. Evaluates to "true" if the average base score of *all* CVEs patched in a release is greater than or equal to this value. |
+| `max_exploitabilityScore` | int/float || Defines the exploitability score at which this condition will be considered true. Evaluates to "true" if the exploitability score of *any* CVE patched in a release is greater than or equal to this value. |
+| `average_exploitabilityScore` | int/float || Defines the average exploitability score at which this condition will be considered true. Evaluates to "true" if the average exploitability score of *all* CVEs patched in a release is greater than or equal to this value. |
+| `max_impactScore` | int/float || Defines the impact score at which this condition will be considered true. Evaluates to "true" if the impact score of *any* CVE patched in a release is greater than or equal to this value. |
+| `average_impactScore` | int/float || Defines the average impact score at which this condition will be considered true. Evaluates to "true" if the average impact score of *all* CVEs patched in a release is greater than or equal to this value. |
+| `number_CVEs` | int || Defines the number of CVEs that must be patched in a release, at which this condition will be considered true. Evaluates to "true" if the number of CVEs patched in a macOS release is greater than or equal to this value. |
+| `number_actively_exploited_CVEs` | int || Defines the number of *actively exploited* CVEs that must be patched in a release, at which this condition will be considered true. Evaluates to "true" if the number of *actively exploited* CVEs patched in a macOS release is greater than or equal to this value. |
+| `fraction_actively_exploited_CVEs` | float || Defines the proportion of CVEs patched in a release that are being actively exploited, at which this condition will be considered true. Evaluates to "true" if the proportion of CVEs patched in a release that are being actively exploited is greater than or equal to this value. The calculated proportion for a given release is calculated as `number of actively exploited CVEs patched in a release ÷ number of CVEs patched in a release`. |
 | `formulas` | list |||
