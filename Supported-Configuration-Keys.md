@@ -59,7 +59,7 @@ You must set *at least* one of the conditions defined below per-`cve_urgency_lev
 |-------|------|----------|-------------|
 | `formula` | string | No | An arithmetic formula that is calculated per-CVE patched in a macOS release. Available variables are: `baseScore`, `exploitabilityScore`, `impactScore`, and `is_actively_exploited`. `is_actively_exploited` is either 0 (for false), or 1 (for true), while the others are floats between 0.0 and 10.0. |
 | `comparison` | string | No | The type of comparison performed between all evaluations of the above `formula`, and the `threshold` specified below. Can be one of either `average` (averages the results of the `formula` across each CVE patched in a release), `max` (gets the largest result of the `formula` across each CVE patched in a release), `sum` (gets the sum of all of the results of the `formula` across each CVE patched in a release), or `n_above` (determines whether there are `n` CVEs patched in a release for which the result of `formula` is above the `threshold`). |
-| `threshold` | int | No |  |
+| `threshold` | int | No | The threshold that the results from `comparison` and `formula` must be greater or equal to for this formula to be considered "true". |
 | `n` | int | Only if `comparison` is set to `n_above` | Specifies the number of CVEs that must have the result of their `formula`s above the `threshold` for a `formula` block to be considered "true". |
 
 ### Example
