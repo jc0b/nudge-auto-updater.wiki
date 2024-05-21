@@ -16,8 +16,7 @@ Targets in your configuration files must match existing targets in your nudge co
 
 
 ## `cve_urgency_levels`
-These levels are an ordered list of urgency levels, which are evaluated top-to-bottom against the (public) CVEs patched by a given macOS update.
-If your organisation has macOS update enforcement SLAs based on e.g. the number of critical CVEs in a macOS update, you can specify those here.
+These levels are an ordered list of urgency levels, which are evaluated top-to-bottom. A macOs update is compared to a level of urgency based on that levels `cve_urgency_conditions`. These conditions themselves relate to the (public) CVEs patched by that macOS update. If your organisation has macOS update enforcement SLAs based on e.g. the number of critical CVEs in a macOS update, you can specify those here.
 
 |	Key	| Type | Required | Description	|
 |-------|------|----------|-------------|
