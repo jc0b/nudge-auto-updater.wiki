@@ -26,7 +26,7 @@ This configuration:
 * Update the "default" target to the latest version of macOS available
 * Applies a default deadline of 21 days after the release date, *unless*:
 	* if there are more than 20 CVEs patched in this release *AND* 90% of the CVEs patched in this release are being actively exploited, the update is deemed critical and the deadline is 7 days after this releases release date
- * if the average of baseScore * exploitabilityScore * impactScore for all CVEs patched in the release is greater than or equal to 125 *OR* if there are at least two CVEs patched in the release that are actively exploited and have a base score greater than or equal to 7, then the update is deemed urgent and the deadline is 14 days after this releases release date
+  * if the average of baseScore * exploitabilityScore * impactScore for all CVEs patched in the release is greater than or equal to 125 *OR* if there are at least two CVEs patched in the release that are actively exploited and have a base score greater than or equal to 7, then the update is deemed urgent and the deadline is 14 days after this releases release date
 ```yaml
 ---
   targets:
