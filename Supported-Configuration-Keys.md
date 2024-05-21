@@ -32,7 +32,7 @@ For example, [CVE-2023-42916](https://nvd.nist.gov/vuln/detail/CVE-2023-42916) h
 
 > [!WARNING]
 > Due to [delays enriching CVEs](https://nvd.nist.gov/general/news/nvd-program-transition-announcement) at NIST, recent CVEs may not have scores provided.
-> If a score-based condition is evaluated when no CVEs have scoring data, the condition will be considered to be "unmet".
+> If a score-based condition or formula-based condition is evaluated when no CVEs have scoring data, the condition will be considered to be "unmet".
 > Note that you can set conditions based on the total count of CVEs, total count of actively exploited CVEs or the proportion of actively exploited CVEs patched in a release, as reported by Apple. Such conditions are unaffected by whether or not the relevant CVEs have been scored.
 
 
@@ -52,7 +52,8 @@ You must set *at least* one of the conditions defined below per-`cve_urgency_lev
 | `formulas` | list || A list of formulas to use as rules. These rules are described in [`formulas`](#formulas) |
 
 ## `formulas`
-`formulas` are an advanced method of calculating conditions, for if you have a specific mathematical formula for determining the urgency of a macOS release.
+`formulas` are an advanced method of calculating conditions, to be used when you have a specific mathematical formula for determining the urgency of a macOS release. Note that formulas using only the variable `is_actively_exploited` will only be evaluated if the CVE scores have been provided. For this reason we recommend using the `number_actively_exploited_CVEs` or `fraction_actively_exploited_CVEs` conditions when interested only in whether CVEs are actively exploited.
+
 
 |	Key	| Type | Required | Description	|
 |-------|------|----------|-------------|
