@@ -3,7 +3,7 @@ You can configure the behaviour of nudge-auto-updater with a YAML-formatted conf
 ## Top-level keys
 |	Name	| Type | Description	|
 |-----------|------|----------------|
-| `targets` | list | A list of Nudge `osVersionRequirements` rules to target. These rules are described in [targets](#targets)|
+| `targets` | list | A list of Nudge `osVersionRequirements` rules to target. These rules are described in [`targets`](#targets) |
 | `cve_urgency_levels` | list | A list of rules, defining macOS update enforcement cadences, and what CVE-related conditions are required to meet them. These rules are described in [cve_urgency_levels](#cve_urgency_levels)|
 | `default_deadline_days` | int | Specifies the number of days after the macOS update release that will be set as Nudge's `requiredInstallationDate`, assuming that the release doesn't meet any of the rules defined in `cve_urgency_levels` (if any). |
 
@@ -50,4 +50,40 @@ You must set *at least* one of the conditions defined below per-`cve_urgency_lev
 | `number_CVEs` | int || Defines the number of CVEs that must be patched in a release, at which this condition will be considered true. Evaluates to "true" if the number of CVEs patched in a macOS release is greater than or equal to this value. |
 | `number_actively_exploited_CVEs` | int || Defines the number of *actively exploited* CVEs that must be patched in a release, at which this condition will be considered true. Evaluates to "true" if the number of *actively exploited* CVEs patched in a macOS release is greater than or equal to this value. |
 | `fraction_actively_exploited_CVEs` | float || Defines the proportion of CVEs patched in a release that are being actively exploited, at which this condition will be considered true. Evaluates to "true" if the proportion of CVEs patched in a release that are being actively exploited is greater than or equal to this value. The calculated proportion for a given release is calculated as `number of actively exploited CVEs patched in a release ÷ number of CVEs patched in a release`. |
-| `formulas` | list |||
+| `formulas` | list || A list of formulas to use as rules. These rules are described in [`formulas`](#formulas) |
+
+## `formulas`
+`formulas` are an advanced method of calculating conditions, for if you have a specific mathematical formula for determining the urgency of a macOS release.
+
+|	Key	| Type | Required | Description	|
+|-------|------|----------|-------------|
+| `formula` | string | No | An arithmetic formula that is calculated per-CVE patched in a macOS release. Available variables are: `baseScore`, `exploitabilityScore`, `impactScore`, and `is_actively_exploited`. `is_actively_exploited` is either 0 (for false), or 1 (for true), while the others are floats between 0.0 and 10.0. |
+| `comparison` | string | No | The type of comparison performed between all evaluations of the above `formula`, and the `threshold` specified below. Can be one of either `average` (averages the results of the `formula` across each CVE patched in a release), `max` (gets the largest result of the `formula` across each CVE patched in a release), `sum` (gets the sum of all of the results of the `formula` across each CVE patched in a release), or `n_above` (determines whether there are `n` CVEs patched in a release for which the result of `formula` is above the `threshold`). |
+| `threshold` | int | No |  |
+| `n` | int | Only if `comparison` is set to `n_above` | Specifies the number of CVEs that must have the result of their `formula`s above the `threshold` for a `formula` block to be considered "true". |
+
+### Example
+Let's step through a simple example of the `formulas` block:
+```yaml
+formulas:
+  - comparison : "average"
+    formula : "baseScore * exploitabilityScore * impactScore"
+    threshold : 100
+  - comparison : "max"
+    formula : "baseScore * exploitabilityScore * impactScore * is_actively_exploited"
+    threshold : 200
+  - comparison : "sum"
+    formula    : "baseScore  * impactScore * is_actively_exploited"
+    threshold : 300
+  - comparison : "n_above"
+    formula    : "baseScore  * impactScore * is_actively_exploited"
+    n : 2
+    threshold : 150
+```
+The first entry in our list checks whether the `average` of `baseScore * exploitabilityScore * impactScore` for all CVEs patched in a release is greater than or equal to the `threshold` of 100.
+
+The second entry in our list checks whether the `max` value of `baseScore * exploitabilityScore * impactScore * is_actively_exploited` for all CVEs patched in a release is greater than or equal to the `threshold` of 200.
+
+The third entry in our list checks whether the `sum` of `baseScore  * impactScore * is_actively_exploited` for all CVEs patched in a release is greater than or equal to the `threshold` of 300.
+
+The fourth entry in our list checks whether the results of `baseScore  * impactScore * is_actively_exploited` are greater than or equal to the `threshold` of 150 for `n` or more of the CVEs patched in a given macOS release.
