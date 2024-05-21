@@ -1,6 +1,6 @@
 ## Basic Configuration
 
-> ![NOTE]
+> [!NOTE]
 > This is the default configuration for nudge-auto-updater if no configuration file is specified, and no `configuration.yml` file is found in the working directory.
 
 This configuration:
