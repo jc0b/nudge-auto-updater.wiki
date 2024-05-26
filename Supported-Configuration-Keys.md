@@ -106,7 +106,7 @@ A `match_n_CVEs_condition` is defined by a dictionary with the following keys:
 | `is_actively_exploited` | int/float | no | Whether or not a CVE must be actively exploited for this condition to be true for that CVE. |
 | `formulas` | list | no | A list of formulas that a CVE must meet for this condition to be true for that CVE. These formulas also follow the structure set forward in [`formulas`](#formulas), but because they are evaluated per-CVE, the `comparison` key is not required and will not be respected. |
 
-### Examples
+### Example
 Here is an example `match_n_CVEs_conditions` block:
 ```yaml
 match_n_CVEs_conditions: 
