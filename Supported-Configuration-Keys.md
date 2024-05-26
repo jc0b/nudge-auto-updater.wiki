@@ -38,19 +38,19 @@ For example, [CVE-2023-42916](https://nvd.nist.gov/vuln/detail/CVE-2023-42916) h
 
 You must set *at least* one of the conditions defined below per-`cve_urgency_level`.
 
-|	Key	| Type | Required | Description	|
-|-------|------|----------|-------------|
-| `max_baseScore` | int/float || Defines the base score at which this condition will be considered true. Evaluates to "true" if the base score of *any* CVE patched in a release is greater than or equal to this value. |
-| `average_baseScore` | int/float || Defines the average base score at which this condition will be considered true. Evaluates to "true" if the average base score of *all* CVEs patched in a release is greater than or equal to this value. |
-| `max_exploitabilityScore` | int/float || Defines the exploitability score at which this condition will be considered true. Evaluates to "true" if the exploitability score of *any* CVE patched in a release is greater than or equal to this value. |
-| `average_exploitabilityScore` | int/float || Defines the average exploitability score at which this condition will be considered true. Evaluates to "true" if the average exploitability score of *all* CVEs patched in a release is greater than or equal to this value. |
-| `max_impactScore` | int/float || Defines the impact score at which this condition will be considered true. Evaluates to "true" if the impact score of *any* CVE patched in a release is greater than or equal to this value. |
-| `average_impactScore` | int/float || Defines the average impact score at which this condition will be considered true. Evaluates to "true" if the average impact score of *all* CVEs patched in a release is greater than or equal to this value. |
-| `number_CVEs` | int || Defines the number of CVEs that must be patched in a release, at which this condition will be considered true. Evaluates to "true" if the number of CVEs patched in a macOS release is greater than or equal to this value. |
-| `number_actively_exploited_CVEs` | int || Defines the number of *actively exploited* CVEs that must be patched in a release, at which this condition will be considered true. Evaluates to "true" if the number of *actively exploited* CVEs patched in a macOS release is greater than or equal to this value. |
-| `fraction_actively_exploited_CVEs` | float || Defines the proportion of CVEs patched in a release that are being actively exploited, at which this condition will be considered true. Evaluates to "true" if the proportion of CVEs patched in a release that are being actively exploited is greater than or equal to this value. The calculated proportion for a given release is calculated as `number of actively exploited CVEs patched in a release ÷ number of CVEs patched in a release`. |
-| `formulas` | list || A list of formulas to use as rules. These rules are described in [`formulas`](#formulas) |
-| `match_n_CVEs_conditions` | list || A list of match n CVEs conditions. There are described in [`match n CVEs`](#match n CVEs conditions)
+|	Key	| Type | Description	|
+|-------|------|-------------|
+| `max_baseScore` | int/float | Defines the base score at which this condition will be considered true. Evaluates to "true" if the base score of *any* CVE patched in a release is greater than or equal to this value. |
+| `average_baseScore` | int/float | Defines the average base score at which this condition will be considered true. Evaluates to "true" if the average base score of *all* CVEs patched in a release is greater than or equal to this value. |
+| `max_exploitabilityScore` | int/float | Defines the exploitability score at which this condition will be considered true. Evaluates to "true" if the exploitability score of *any* CVE patched in a release is greater than or equal to this value. |
+| `average_exploitabilityScore` | int/float | Defines the average exploitability score at which this condition will be considered true. Evaluates to "true" if the average exploitability score of *all* CVEs patched in a release is greater than or equal to this value. |
+| `max_impactScore` | int/float | Defines the impact score at which this condition will be considered true. Evaluates to "true" if the impact score of *any* CVE patched in a release is greater than or equal to this value. |
+| `average_impactScore` | int/float | Defines the average impact score at which this condition will be considered true. Evaluates to "true" if the average impact score of *all* CVEs patched in a release is greater than or equal to this value. |
+| `number_CVEs` | int | Defines the number of CVEs that must be patched in a release, at which this condition will be considered true. Evaluates to "true" if the number of CVEs patched in a macOS release is greater than or equal to this value. |
+| `number_actively_exploited_CVEs` | int | Defines the number of *actively exploited* CVEs that must be patched in a release, at which this condition will be considered true. Evaluates to "true" if the number of *actively exploited* CVEs patched in a macOS release is greater than or equal to this value. |
+| `fraction_actively_exploited_CVEs` | float | Defines the proportion of CVEs patched in a release that are being actively exploited, at which this condition will be considered true. Evaluates to "true" if the proportion of CVEs patched in a release that are being actively exploited is greater than or equal to this value. The calculated proportion for a given release is calculated as `number of actively exploited CVEs patched in a release ÷ number of CVEs patched in a release`. |
+| `formulas` | list | A list of formulas to use as rules. These rules are described in [`formulas`](#formulas) |
+| `match_n_CVEs_conditions` | list | A list of conditions that are assessed per-CVE. These are described in [`match_n_CVEs_conditions`](#match_n_CVEs_conditions)
 
 ## `formulas`
 `formulas` are an advanced method of calculating conditions, to be used when you have a specific mathematical formula for determining the urgency of a macOS release. Note that formulas will only be evaluated for a given CVE if the CVE scores have been provided by NIST. For this reason we recommend using the `number_actively_exploited_CVEs` or `fraction_actively_exploited_CVEs` conditions when interested only in whether CVEs are actively exploited.
@@ -67,19 +67,19 @@ You must set *at least* one of the conditions defined below per-`cve_urgency_lev
 Let's step through a simple example of the `formulas` block:
 ```yaml
 formulas:
-  - comparison : "average"
-    formula : "baseScore * exploitabilityScore * impactScore"
-    threshold : 100
-  - comparison : "max"
-    formula : "baseScore * exploitabilityScore * impactScore * is_actively_exploited"
-    threshold : 200
-  - comparison : "sum"
-    formula    : "baseScore  * impactScore * is_actively_exploited"
-    threshold : 300
-  - comparison : "n_above"
-    formula    : "baseScore  * impactScore * is_actively_exploited"
-    n : 2
-    threshold : 150
+  - comparison: "average"
+    formula: "baseScore * exploitabilityScore * impactScore"
+    threshold: 100
+  - comparison: "max"
+    formula: "baseScore * exploitabilityScore * impactScore * is_actively_exploited"
+    threshold: 200
+  - comparison: "sum"
+    formula: "baseScore  * impactScore * is_actively_exploited"
+    threshold: 300
+  - comparison: "n_above"
+    formula: "baseScore  * impactScore * is_actively_exploited"
+    n: 2
+    threshold: 150
 ```
 The first entry in our list checks whether the `average` of `baseScore * exploitabilityScore * impactScore` for all CVEs patched in a release is greater than or equal to the `threshold` of 100.
 
@@ -89,14 +89,37 @@ The third entry in our list checks whether the `sum` of `baseScore  * impactScor
 
 The fourth entry in our list checks whether the results of `baseScore  * impactScore * is_actively_exploited` are greater than or equal to the `threshold` of 150 for `n` or more of the CVEs patched in a given macOS release.
 
-## Match n CVEs
-`match_n_CVEs_conditions` are for the case each CVE should be analysed against multiple conditions. This `match_n_CVEs_condition` is met when n CVEs meet all the conditions specified in the `match_n_CVEs_condition`. Note that these conditions will only be evaluated for a given CVE if the CVE scores have been provided by NIST. For this reason we recommend using the `number_actively_exploited_CVEs` or `fraction_actively_exploited_CVEs` conditions when interested only in whether CVEs are actively exploited.
+## `match_n_CVEs_conditions`
+`match_n_CVEs_conditions` are useful if you want to check each CVE individually against multiple conditions. 
+This `match_n_CVEs_condition` is met when at least a given number of CVEs (specified by `n`) meet **all** the conditions specified in the `match_n_CVEs_condition`. 
+Note that these conditions will only be evaluated for a given CVE if the CVE has been analysed and given a CVSS scoring by NIST. 
+For this reason we recommend using the `number_actively_exploited_CVEs` or `fraction_actively_exploited_CVEs` conditions when interested only in whether CVEs are actively exploited.
 
 A `match_n_CVEs_condition` is defined by a dictionary with the following keys:
 
-|	Key	| Type | Required |Description	|
-|------|-------|----------|--------------|
-| n | int | yes | The number of CVES that must meet all the conditions defined in the `match_n_CVEs_condition` |
-| baseScore | int/float | no | If included, this |
+|	Key	| Type | Required | Description	|
+|-----|------|----------|-------------|
+| `n` | int | yes | The number of CVES that must meet all the conditions defined in the `match_n_CVEs_condition` |
+| `baseScore` | int/float | no | The base score threshold that a CVE must meet for this condition to be true for that CVE. |
+| `exploitabilityScore` | int/float | no | The exploitability score threshold that a CVE must meet for this condition to be true for that CVE. |
+| `impactScore` | int/float | no | The impact score threshold that a CVE must meet for this condition to be true for that CVE. |
+| `is_actively_exploited` | int/float | no | Whether or not a CVE must be actively exploited for this condition to be true for that CVE. |
+| `formulas` | list | no | A list of formulas that a CVE must meet for this condition to be true for that CVE. These formulas also follow the structure set forward in [`formulas`](#formulas), but because they are evaluated per-CVE, the `comparison` key is not required and will not be respected. |
 
 ### Examples
+Here is an example `match_n_CVEs_conditions` block:
+```yaml
+match_n_CVEs_conditions: 
+  - n: 1
+    baseScore: 8
+    impactScore: 5
+    exploitabilityScore: 9
+    formulas:
+      - formula: "baseScore + impactScore"
+        threshold: 15
+```
+This condition will evaluate to true if at least one CVE was patched in a release where:
+- The base score of that CVE was >= 8, **and**
+- The impact score of that CVE was >= 5, **and**
+- The exploitability score of that CVE was >= 9, **and**
+- The result of the sum of the base score of that CVE and the impact score of that CVE is >= 15
