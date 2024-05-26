@@ -50,9 +50,10 @@ You must set *at least* one of the conditions defined below per-`cve_urgency_lev
 | `number_actively_exploited_CVEs` | int || Defines the number of *actively exploited* CVEs that must be patched in a release, at which this condition will be considered true. Evaluates to "true" if the number of *actively exploited* CVEs patched in a macOS release is greater than or equal to this value. |
 | `fraction_actively_exploited_CVEs` | float || Defines the proportion of CVEs patched in a release that are being actively exploited, at which this condition will be considered true. Evaluates to "true" if the proportion of CVEs patched in a release that are being actively exploited is greater than or equal to this value. The calculated proportion for a given release is calculated as `number of actively exploited CVEs patched in a release ÷ number of CVEs patched in a release`. |
 | `formulas` | list || A list of formulas to use as rules. These rules are described in [`formulas`](#formulas) |
+| `match_n_CVEs_conditions` | list || A list of match n CVEs conditions. There are described in [`match n CVEs`](#match n CVEs conditions)
 
 ## `formulas`
-`formulas` are an advanced method of calculating conditions, to be used when you have a specific mathematical formula for determining the urgency of a macOS release. Note that formulas using only the variable `is_actively_exploited` will only be evaluated for a given CVE if the CVE scores have been provided by NIST. For this reason we recommend using the `number_actively_exploited_CVEs` or `fraction_actively_exploited_CVEs` conditions when interested only in whether CVEs are actively exploited.
+`formulas` are an advanced method of calculating conditions, to be used when you have a specific mathematical formula for determining the urgency of a macOS release. Note that formulas will only be evaluated for a given CVE if the CVE scores have been provided by NIST. For this reason we recommend using the `number_actively_exploited_CVEs` or `fraction_actively_exploited_CVEs` conditions when interested only in whether CVEs are actively exploited.
 
 
 |	Key	| Type | Required | Description	|
@@ -87,3 +88,15 @@ The second entry in our list checks whether the `max` value of `baseScore * expl
 The third entry in our list checks whether the `sum` of `baseScore  * impactScore * is_actively_exploited` for all CVEs patched in a release is greater than or equal to the `threshold` of 300.
 
 The fourth entry in our list checks whether the results of `baseScore  * impactScore * is_actively_exploited` are greater than or equal to the `threshold` of 150 for `n` or more of the CVEs patched in a given macOS release.
+
+## Match n CVEs
+`match_n_CVEs_conditions` are for the case each CVE should be analysed against multiple conditions. This `match_n_CVEs_condition` is met when n CVEs meet all the conditions specified in the `match_n_CVEs_condition`. Note that these conditions will only be evaluated for a given CVE if the CVE scores have been provided by NIST. For this reason we recommend using the `number_actively_exploited_CVEs` or `fraction_actively_exploited_CVEs` conditions when interested only in whether CVEs are actively exploited.
+
+A `match_n_CVEs_condition` is defined by a dictionary with the following keys:
+
+|	Key	| Type | Required |Description	|
+|------|-------|----------|--------------|
+| n | int | yes | The number of CVES that must meet all the conditions defined in the `match_n_CVEs_condition` |
+| baseScore | int/float | no | If included, this |
+
+### Examples
