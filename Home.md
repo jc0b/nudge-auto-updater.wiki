@@ -9,7 +9,7 @@ This wiki contains information about configuring nudge-auto-updater, via both it
 
 The *absolute minimum* amount of work required to run this script is as follows:
 * `python3 -m pip install -r requirements.txt`
-* `./nudge-auto-updater.py --api-key <your vulncheck API key>`
+* `./nudge-auto-updater.py`
 
 You can read more about the configuration options in:
 * [Command-line Arguments](Command-line-Arguments)
