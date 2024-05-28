@@ -8,7 +8,6 @@ This wiki contains information about configuring nudge-auto-updater, via both it
 > Below assumes you have a valid Nudge JSON configuration in your working directory named `nudge-config.json`.
 
 The *absolute minimum* amount of work required to run this script is as follows:
-* Get a VulnCheck API key [here](https://vulncheck.com/token/newtoken)
 * `python3 -m pip install -r requirements.txt`
 * `./nudge-auto-updater.py --api-key <your vulncheck API key>`
 
