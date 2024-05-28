@@ -27,7 +27,7 @@ These levels are an ordered list of urgency levels, which are evaluated top-to-b
 
 
 ## `cve_urgency_conditions`
-These conditions make reference to the scores provided by the NVD for a given vulnerability.
+These conditions can make reference to the scores provided by the NVD for a given vulnerability.
 For example, [CVE-2023-42916](https://nvd.nist.gov/vuln/detail/CVE-2023-42916) has a base score of 6.5, an exploitability score of 2.8, and an impact score of 3.6.
 
 > [!WARNING]
