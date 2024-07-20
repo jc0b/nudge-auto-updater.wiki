@@ -1,5 +1,8 @@
 You can configure the behaviour of nudge-auto-updater with a YAML-formatted configuration file. By default, nudge-auto-updater will look for a configuration file named `configuration.yml` in the current working directory.
 
+> [!NOTE]
+> nudge-auto-updater only assesses the latest software update for suitability, and does not take into account your *current* target macOS version(s). This means that nudge-auto-updater will only operate on the CVEs patched in the latest release, *not* at the total number of CVEs patched between your current target version and the latest release.
+
 ## Top-level keys
 |	Name	| Type | Required | Description	|
 |-----------|------|----------------|-------------|
