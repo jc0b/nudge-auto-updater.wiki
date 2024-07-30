@@ -1,6 +1,6 @@
 nudge-auto-updater supports the following command-line arguments:
 
-|	Argument	| Default Value | Description	|
+|	Argument name	| Default Value | Description	|
 |-----------------------|--------|----------------------|
 | `--sofa-url`, `-s` | https://sofa.macadmins.io/v1/macos_data_feed.json | Specifies the URL of a custom [SOFA](https://github.com/macadmins/sofa) feed to use for getting macOS update information. |
 | `--nudge-file`, `-n` | `nudge-config.json` | Specifies the Nudge configuration JSON file to update. |
