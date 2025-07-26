@@ -11,4 +11,5 @@
     - [`cve_urgency_levels`](Supported-Configuration-Keys#cve_urgency_levels)
     - [`cve_urgency_conditions`](Supported-Configuration-Keys#cve_urgency_conditions)
     - [`formulas`](Supported-Configuration-Keys#formulas)
+    - [`deadline_adjustments`](Supported-Configuration-Keys#deadline_adjustments)
   - [Example Configurations](Example-Configurations)
