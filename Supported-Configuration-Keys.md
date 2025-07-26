@@ -9,6 +9,7 @@ You can configure the behaviour of nudge-auto-updater with a YAML-formatted conf
 | `targets` | list | yes | A list of Nudge `osVersionRequirements` rules to target. These rules are described in [`targets`](#targets) |
 | `cve_urgency_levels` | list | no | A list of rules, defining macOS update enforcement cadences, and what CVE-related conditions are required to meet them. These rules are described in [cve_urgency_levels](#cve_urgency_levels)|
 | `default_deadline_days` | int | yes | Specifies the number of days after the macOS update release that will be set as Nudge's `requiredInstallationDate`, assuming that the release doesn't meet any of the rules defined in `cve_urgency_levels` (if any). |
+| `deadline_adjustments` | dict | no | Specifies any adjustments you would like `nudge-auto-updater` to make to the suggested deadline, such as specific dates or days of the week to avoid. These settings are described in [deadline_adjustments](#deadline_adjustments) |
 
 ## `targets`
 Targets in your configuration files must match existing targets in your nudge configuration which you wish for nudge-auto-updater to update. Each target in the list is a dictionary.
@@ -123,3 +124,33 @@ This condition will evaluate to true if at least one CVE was patched in a releas
 - The impact score of that CVE was >= 5, **and**
 - The exploitability score of that CVE was >= 9, **and**
 - The result of the sum of the base score of that CVE and the impact score of that CVE is >= 15
+
+## `deadline_adjustments`
+| Key | Type | Required | Default | Description |
+|-----|------|----------|---------|-------------|
+| `skip_weekends` | bool | no | False | Whether `nudge-auto-updater` should schedule deadlines on weekends or not. Default behaviour is `False`. |
+| `skip_specific_weekdays` | list of strings | no | n/a | A list of days of the week (given as their three-letter prefixes), on which `nudge-auto-updater` should not schedule enforcement deadlines. |
+| `skipped_dates` | list of strings | no | n/a | A list of dates, on which `nudge-auto-updater` should not schedule enforcement deadlines. Unless `month_first` is also set, format defaults to DD/MM, DD/MM/YY, or DD/MM/YYYY. |
+| `month_first` | bool | no | False | A boolean that controls the date format used for `skipped_dates`. If set to True, `month_first` will expect dates to be given to `skipped_dates` as MM/DD, MM/DD/YY, or MM/DD/YYYY. |
+| `adjust_date_earlier` | bool | no | False | A boolean that controls how `nudge-auto-updater` makes date adjustments. By default, `nudge-auto-updater` will defer updates if a calculated deadline falls on a disallowed date, causing the enforcement deadline to occur later. If `adjust_date_earlier` is true, `nudge-auto-updater` will bring updates forward in time instead. |
+
+### Example
+An example `deadline_adjustments` block might look like this:
+```yaml
+deadline_adjustments: 
+  skip_weekends: True
+  skip_specific_weekdays:
+    - "mon"
+    - "tue"
+  skipped_dates:
+    - "24/12"
+    - "25/12"
+    - "21/05"
+  month_first: False
+
+```
+
+This configuration would:
+- Skip weekends
+- Skip Mondays and Tuesdays
+- Skip Christmas Eve, Christmas Day, and the 21st of May
